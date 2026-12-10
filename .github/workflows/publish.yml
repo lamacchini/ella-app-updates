@@ -1,0 +1,85 @@
+name: Publish OTA
+on:
+  push:
+    branches: ["incoming/app-*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-ota
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check the candidate
+        id: check
+        run: |
+          set -euo pipefail
+          branch="${GITHUB_REF_NAME}"
+          version="${branch#incoming/app-}"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "bad version in branch $branch"; exit 1; }
+          zip="incoming/ella-app-${version}.zip"
+          test -f "$zip" && test -f incoming/stable.json
+          python3 - "$version" "$zip" <<'PY'
+          import hashlib, json, subprocess, sys
+          version, zip_path = sys.argv[1], sys.argv[2]
+          m = json.load(open("incoming/stable.json"))
+          assert m["schema"] == 1 and m["channel"] == "stable" and m["appId"] == "com.lamacchini.app", "identity"
+          assert m["enabled"] is True and m["version"] == version, "version"
+          url = f"https://github.com/lamacchini/ella-app-updates/releases/download/app-{version}/ella-app-{version}.zip"
+          assert m["bundle"]["url"] == url, "bundle url"
+          assert hashlib.sha256(open(zip_path, "rb").read()).hexdigest() == m["bundle"]["sha256"], "sha256"
+          assert len(m["bundle"]["checksum"]) >= 32 and ":" in m["bundle"]["sessionKey"], "encryption fields"
+          assert m["platforms"]["ios"]["nativeBuilds"], "native builds"
+          # Only forward: the live manifest on main must be older.
+          try:
+              live = json.loads(subprocess.check_output(["git", "show", "origin/main:stable.json"]))
+              key = lambda v: tuple(int(x) for x in v.split("."))
+              assert key(version) > key(live["version"]), f"{version} is not newer than live {live['version']}"
+          except subprocess.CalledProcessError:
+              pass  # first release
+          print("candidate ok", version)
+          PY
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "zip=$zip" >> "$GITHUB_OUTPUT"
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          v="${{ steps.check.outputs.version }}"
+          gh release create "app-$v" "${{ steps.check.outputs.zip }}" --repo "$GITHUB_REPOSITORY" \
+            --target main --title "app-$v" --notes "Encrypted OTA bundle $v for the La Macchini app."
+
+      - name: Check the public download
+        run: |
+          set -euo pipefail
+          v="${{ steps.check.outputs.version }}"
+          for i in 1 2 3 4 5 6; do
+            curl -fsSL -o /tmp/dl.zip "https://github.com/lamacchini/ella-app-updates/releases/download/app-$v/ella-app-$v.zip" && break
+            sleep 10
+          done
+          cmp /tmp/dl.zip "${{ steps.check.outputs.zip }}"
+
+      - name: Switch stable.json
+        run: |
+          set -euo pipefail
+          v="${{ steps.check.outputs.version }}"
+          cp incoming/stable.json /tmp/stable.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q main
+          cp /tmp/stable.json stable.json
+          git add stable.json
+          git commit -q -m "Activate OTA $v"
+          git push -q origin main
+          git push -q origin --delete "${GITHUB_REF_NAME}"
+          echo "stable.json is now $v"
