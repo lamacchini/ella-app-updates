@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "channel": "stable",
+  "appId": "com.lamacchini.app",
+  "enabled": true,
+  "version": "1.0.34",
+  "platforms": {
+    "ios": {
+      "appId": "com.lamacchini.lm",
+      "appIds": [
+        "com.lamacchini.lm",
+        "com.lamacchini.ios"
+      ],
+      "nativeBuilds": [
+        "17",
+        "18",
+        "19"
+      ]
+    },
+    "android": {
+      "appId": "com.lamacchini.app",
+      "nativeBuilds": []
+    }
+  },
+  "bundle": {
+    "url": "https://github.com/lamacchini/ella-app-updates/releases/download/app-1.0.34/ella-app-1.0.34.zip",
+    "checksum": "D2yD3NxxsxeHuSR6p5CSga97dZm78380oOxq5ZvEVPeu2Uq13+sphgdbrSGCnqY2G1/JgzlLZJFzKIEBImwimFZIvYpYsgATt7GFEVuedpV02SsQ7tYOOa/Bu8ocLwofJAKFAR5XbRbDZkXNHf0AIKCBxHEZjseQX0lzQ724hPQTLn3zFfelK0LzptHCU7lzAqVXTlWh5q8/mEYvCv11hJkO2+FK2f5SVcgDHKduJRXG7sdkDQLp0Fe5wzXR3y2cD7jEx0D7E7w9I30upgNcoi/FgcqaP9BkjdJSZZm8V80zHmTuXVIMb/+QD3s1/qkNML9WdxmG8bbh+3QtPEEV6w==",
+    "sessionKey": "bwQFBl+tlT4DwNVPhRFRYQ==:Binmu/s6H0lg9WsxxY1Xu2LIYcKaKmwjFSdSHG2Kg3WKU7PDWEf+8tZZn3DZScP/oIfD9vP7GgOkQy8LZi0zHhN+ZSbjuztSiST8s/m/tJ+IxQCzcwnYnwgJG478Jdh2gZp7yPl//5usOeL4VA4ctIGY7fPjuqMt0M4fXV/w8MfVa5ZZA7PJy2lD9brfkJJT/06z7MsaKSh+rj5kXjeGDUmvGRARCW7QLqRTlnp8mf2xe5dV6yvd1u3O4BqqWdy4BdTXNE1/4CavFVccRQGMwXoQI3tFBebI2p3W2fRM5Q9vGAvVFtLcmaJBfE32o6XPMqo8Vtd133mSe7ecgzSatw==",
+    "sha256": "d5f06f77bd2005a6ce0c3896cc937bbdb330ea700891338cf185d17da6a9ce1d"
+  }
+}
