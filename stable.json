@@ -3,7 +3,7 @@
   "channel": "stable",
   "appId": "com.lamacchini.app",
   "enabled": true,
-  "version": "1.0.42",
+  "version": "1.0.43",
   "platforms": {
     "ios": {
       "appId": "com.lamacchini.lm",
@@ -23,9 +23,9 @@
     }
   },
   "bundle": {
-    "url": "https://github.com/lamacchini/ella-app-updates/releases/download/app-1.0.42/ella-app-1.0.42.zip",
-    "checksum": "RdEEOjIczWxBXeQyjWWL7kT0FhvbUs5cq+ptHvw+/B8w+mU0yaFZOkGBe8EpxEacaB7ZBIOq60dtYiQ6EhLZF33NKcAOUUPIRm4Q3r66KdIzj9ZWf+OVtJQ3NHd4hcTZCZOJD6uWmyRIHqEpZ4A7x9MqiXxw7aaJTvhuoWI/eco0L3GsTbmyl5U0rZTbvgh335l+hwI7GZh7PoEdY2Kls9oDbUeZ0pxU7nGBX++3r1XSYV+4H4wIKKBuWrnTPtUz/wOxL20rwO2iDKZg1kR9G/xQ2dciVRNL5WQOZ2FimrxbD8gNUFDS3X7jOx0/rJd+tb6nNtypiklxccImvq1q6A==",
-    "sessionKey": "z7q5fbZI6rfq1Hjvu6HiqA==:HgyqVchjRGt9n7g1TEjN8B/euvJIQqrj6DA/dRiL6/jNBl/LUz49ju5P0HYDt2xvAyu0rJdMf3b3KPKGJKoP3D2poztYtUNTAVGmDRXupwVvSLGu6Rf8PxpEp2mZg4QICS2ZOUVzRB+YHrbrJfyN3P9IwMu4JMtLE3M/kMyuXbRTUpk9v6eNlfz5H7oGf/2T8qr3hKvlOG7+d9NlYuPzQ5KbLpbviFCxbwk8n1gTGX/X5Dju8ih7/3atk7v8my6tONO6q4p1kbThcSEHmk4A2NcJyXGsP/Ipzs42W/0N3u4PTTjC2dynkKFJDma3+nasgYAfdoMbLcwXAxmstDXGbw==",
-    "sha256": "1a416fb44bf13419583487275b591f85dd5338d22cb13890c6a2044ee38dc093"
+    "url": "https://github.com/lamacchini/ella-app-updates/releases/download/app-1.0.43/ella-app-1.0.43.zip",
+    "checksum": "uSC4hHOrjEY/vhvf7dEez6+upyVStKjwjrKyLNCZ89euzsEbCV+bC4HtTtqGbqBO+rRcTZAlU4EtxlXc2CkGwBLUjWk/ObvnwN0rtUxUXR3sMVXMQfk98DqKgjutitmMEnu+4E1Utlgv9ODRSEsol0HVAOap9U9xflUp7ee+tYCxpbNFY1E9mFBsN77R9WXiPP5mSpEsi1cCQFTXL4vXiIAU/tup/sjV7agpJIH3OFwwzldu6ggIftqySn6m/9jwpWZ8aYSqrhTxOj5yT0C9cb76tn4ACr0ASdRpbWmIi8pqRm4RrhsH/68BoR5+Zg2OugKUD60kJqI8p+UjHsdu6g==",
+    "sessionKey": "DlF/L70TzlmRgjAJOzSqAg==:nl5C4k5R34BbPAe9ijJnqR5J24WFRpWGw6nt9uBfZ11c7hNx551ySGIaJ+Ix5+1QcgxMi3TYPaFWKVIs1rFwwEaKk7ZxeAR9rkcQ81mJi0oY3y+F79Xa271o8wINYOtT4KCiY1rXAj1ixcvKWO7DmDWFNKpeTovnAXaQFZ8BOnsM6UUqMTlWzKy2gO/fxuPEaxoCpaikTPflqQ0F6XWFn6Kfg9xjFHq+7/LaHzXEH7DWDz3wyTJUjOAG/tHW8aEO34hY6aJUuMPWx8c+LzpaxwRpiOp1PPh3vzxeoW1KR1mkuhsed0DRY/vOb9cotfbNlDknGbasmadoQRWI6QZzhg==",
+    "sha256": "eac2d8e7156714f625ed7f04d8847bc61191f2c8982a73a1241b47c9bda6856d"
   }
 }
